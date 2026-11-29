@@ -99,7 +99,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prog-block-title{font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
 .prog-exo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:0.8rem;padding:5px 0;border-bottom:1px solid var(--border);color:var(--fg2);}
 .prog-exo:last-child{border-bottom:none;}
-.prog-exo-sets{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--fg3);white-space:nowrap;}
+.prog-exo-sets{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--fg3);text-align:right;max-width:48%;}
 .progress-wrap{background:var(--bg3);border-radius:4px;height:6px;overflow:hidden;margin-top:8px;}
 .progress-bar{height:100%;border-radius:4px;background:var(--accent);}
 .theme-btn{background:var(--bg3);border:1px solid var(--border);color:var(--fg2);border-radius:6px;padding:5px 9px;cursor:pointer;font-size:0.8rem;font-family:inherit;}
@@ -220,7 +220,8 @@ textarea{resize:vertical;min-height:72px;}
 
 <div class="section" id="tab-programme">
   <div class="card">
-    <div class="card-title">Programme v3 — test à partir du 21/11/2026</div>
+    <div class="card-title">Programme v3.1 — à partir du 30/11/2026</div>
+    <div class="prog-exo"><span>Changements v3.1 : priorité au haut des pecs (incliné en premier en B2), DC plat 3 séries en B2, dips buste droit. La v3 d'origine est dans Archives.</span><span class="prog-exo-sets"></span></div>
     <div class="prog-exo"><span>Rotation : A1 (force) → B1 (force) → A2 (volume) → B2 (volume) → A1…</span><span class="prog-exo-sets">≈ 1h20-1h30</span></div>
     <div class="prog-exo"><span>Force (A1 / B1) : charges lourdes, 5-8 reps, 2-3 min de repos. Volume (A2 / B2) : 10-12 reps.</span><span class="prog-exo-sets"></span></div>
   </div>
@@ -325,7 +326,7 @@ textarea{resize:vertical;min-height:72px;}
     </div>
     <div class="prog-block">
       <div class="prog-block-title">TEST</div>
-      <div class="prog-exo"><span>3 km chronométré (référence 15/10 : 13'32)</span><span class="prog-exo-sets">toutes les 6 semaines — prochain début décembre</span></div>
+      <div class="prog-exo"><span>3 km chronométré (référence 15/10 : 13'32) — sur tapis l'hiver : 13'00 = 13,85 km/h</span><span class="prog-exo-sets">toutes les 6 sem.</span></div>
     </div>
   </div>
   <div class="card">
@@ -342,6 +343,125 @@ textarea{resize:vertical;min-height:72px;}
 </div>
 
 <div class="section" id="tab-archives">
+  <div class="card" style="border-left:3px solid var(--accent)">
+    <div class="card-title">Archive v3 — 21/11 → 29/11/2026</div>
+    <div class="exo-note-block">Rotation A1 (force) → B1 (force) → A2 (volume) → B2 (volume). Charges telles qu'au 29/11/2026. Remplacée le 30/11 par la v3.1 : priorité au haut des pecs (incliné en premier en B2, DC plat 3 séries en B2), dips buste droit, pour limiter le volume en bas et sur les côtés des pecs.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Séance A1 — Dos + Biceps (force)</div>
+    <div class="prog-block">
+      <div class="prog-block-title">DOS</div>
+      <div class="prog-exo"><span>Tractions lestées (ceinture), 2 min de repos — suspension active en bas</span><span class="prog-exo-sets">4×5 @ 12,5 kg + 2×max poids du corps</span></div>
+      <div class="prog-exo"><span>Pull-over poulie haute (bras tendus, zéro triceps)</span><span class="prog-exo-sets">4×12 @ 50 lb / côté</span></div>
+      <div class="prog-exo"><span>Tirage horizontal (arrêt 3-5 cm avant le buste)</span><span class="prog-exo-sets">4×12 @ 100 lb, pause 2 s</span></div>
+      <div class="prog-exo"><span>Row haltère unilatéral (bras gauche en premier) — prochaine séance en mode technique : épaule tirée vers la hanche, coude en arc vers la poche arrière, main en crochet, 2 s de pause en haut, 3 s de descente ; ensuite retour à 27,5 → 30 kg en 4×6-8</span><span class="prog-exo-sets">4×8 @ 25 kg (technique)</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">BICEPS</div>
+      <div class="prog-exo"><span>Curl corde</span><span class="prog-exo-sets">4×12 @ 100 lb</span></div>
+      <div class="prog-exo"><span>Curl supination assis (bras gauche en premier)</span><span class="prog-exo-sets">3×12 @ 12 kg</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">TENDONS</div>
+      <div class="prog-exo"><span>Curl excentrique (7 s de descente)</span><span class="prog-exo-sets">3×10 @ 6 kg</span></div>
+      <div class="prog-exo"><span>Isométrique coude 90° (arrêt du chrono quand le poignet tombe)</span><span class="prog-exo-sets">3×45-55 s @ 8 kg</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Séance A2 — Dos + Biceps (volume)</div>
+    <div class="prog-block">
+      <div class="prog-block-title">DOS</div>
+      <div class="prog-exo"><span>Tractions poids du corps (2 min, reps propres) + 2 négatives 5 s</span><span class="prog-exo-sets">6 séries — record 53 (10/9/9/9/8/8)</span></div>
+      <div class="prog-exo"><span>Pull-over poulie haute (bras tendus, zéro triceps)</span><span class="prog-exo-sets">4×12 @ 50 lb / côté</span></div>
+      <div class="prog-exo"><span>Tirage horizontal (arrêt 3-5 cm avant le buste)</span><span class="prog-exo-sets">4×12 @ 100 lb, pause 2 s</span></div>
+      <div class="prog-exo"><span>Row haltère unilatéral (bras gauche en premier) — épaule tirée vers la hanche, main en crochet</span><span class="prog-exo-sets">3×12 @ 27,5 kg</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">BICEPS</div>
+      <div class="prog-exo"><span>Curl corde</span><span class="prog-exo-sets">4×12 @ 100 lb</span></div>
+      <div class="prog-exo"><span>Curl incliné 45° (biceps en étirement)</span><span class="prog-exo-sets">3×12 @ 12 kg</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">TENDONS</div>
+      <div class="prog-exo"><span>Isométrique coude 90° (arrêt du chrono quand le poignet tombe)</span><span class="prog-exo-sets">3×45-55 s @ 8 kg</span></div>
+      <div class="prog-exo"><span>Pronation/supination (disque 2,5 kg)</span><span class="prog-exo-sets">3×15</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Séance B1 — Pecs + Triceps + Épaules (force)</div>
+    <div class="prog-block">
+      <div class="prog-block-title">PECS</div>
+      <div class="prog-exo"><span>DC haltères plat, descente contrôlée, 3 min de repos — progression en reps à 34 kg : 5×7 validé le 28/11 → 5×8, puis test 40 kg en 5×4-5 (Smith en transition si dispo)</span><span class="prog-exo-sets">5×8 @ 34 kg</span></div>
+      <div class="prog-exo"><span>Échauffement incliné (épaule droite) : 12 reps à 12-14 kg</span><span class="prog-exo-sets">1 série</span></div>
+      <div class="prog-exo"><span>DC incliné haltères (30°, coudes à 45°) — charge sup. quand 4×12</span><span class="prog-exo-sets">4×10-12 @ 25 kg</span></div>
+      <div class="prog-exo"><span>Écartés poulie au plus bas, un pas devant — mains jusqu'à hauteur de poitrine, croisées, 1 s de contraction, coudes figés (50 lb quand 4×12 propres)</span><span class="prog-exo-sets">4×12 @ 40 lb</span></div>
+      <div class="prog-exo"><span>Squeeze press (haltères écrasés l'un contre l'autre tout le mouvement ; pas de 14 kg → 15 kg, progression en reps)</span><span class="prog-exo-sets">3×10-12 @ 15 kg</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">ÉPAULES</div>
+      <div class="prog-exo"><span>Superset : élévations latérales 30 lb ×12 + oiseau 8 kg ×10 (oiseau : buste parallèle au sol, paumes vers l'arrière, bras ouverts en ligne avec les épaules)</span><span class="prog-exo-sets">4 tours, 1'30</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">TRICEPS</div>
+      <div class="prog-exo"><span>Dips (en premier, buste un peu penché, coudes à 90° max ; option pushdown barre 3×12 @ 70 lb si épaules / lombaires)</span><span class="prog-exo-sets">3×max</span></div>
+      <div class="prog-exo"><span>Extension triceps corde, poulie haute (coudes collés au corps, mains qui s'écartent en bas) — alterne avec l'extension nuque de la B2 ; 4×10 propres → 90 lb</span><span class="prog-exo-sets">4×8-10 @ 90 lb</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Séance B2 — Pecs + Triceps + Épaules (volume)</div>
+    <div class="prog-block">
+      <div class="prog-block-title">PECS</div>
+      <div class="prog-exo"><span>DC haltères plat (progresser en reps jusqu'à 4×12)</span><span class="prog-exo-sets">4×10-12 @ 32 kg</span></div>
+      <div class="prog-exo"><span>Échauffement incliné (épaule droite) : 12 reps à 12-14 kg</span><span class="prog-exo-sets">1 série</span></div>
+      <div class="prog-exo"><span>DC incliné haltères (30°, coudes à 45°) — charge sup. quand 4×12</span><span class="prog-exo-sets">4×10-12 @ 25 kg</span></div>
+      <div class="prog-exo"><span>Écartés poulie au plus bas, un pas devant — mains jusqu'à hauteur de poitrine, croisées, 1 s de contraction, coudes figés (50 lb quand 4×12 propres)</span><span class="prog-exo-sets">4×12 @ 40 lb</span></div>
+      <div class="prog-exo"><span>Pompes tempo 3 s / 1 s (lestées si gilet)</span><span class="prog-exo-sets">3×max</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">ÉPAULES</div>
+      <div class="prog-exo"><span>Superset : élévations latérales 30 lb ×12 + oiseau 8 kg ×10 (oiseau : buste parallèle au sol, paumes vers l'arrière, bras ouverts en ligne avec les épaules)</span><span class="prog-exo-sets">4 tours, 1'30</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">TRICEPS</div>
+      <div class="prog-exo"><span>Dips (en premier, buste un peu penché, coudes à 90° max ; option pushdown barre 3×12 @ 70 lb si épaules / lombaires)</span><span class="prog-exo-sets">3×max</span></div>
+      <div class="prog-exo"><span>Extension nuque, corde, poulie tout en haut — dos à la machine, fente, buste penché 30-45°, coudes près de la tête pointés vers l'avant, bras tendus vers l'avant et un peu vers le haut ; 60 lb quand 3×12 (si l'épaule ou le coude pince : extension corde 3×12 @ 70 lb)</span><span class="prog-exo-sets">3×12 @ 50 lb</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Routine maison — 2× / semaine, le soir (≈ 14 min)</div>
+    <div class="prog-exo"><span>Pont fessier (1 s de contraction en haut)</span><span class="prog-exo-sets">3×15</span></div>
+    <div class="prog-exo"><span>Abduction élastique</span><span class="prog-exo-sets">3×15 / jambe</span></div>
+    <div class="prog-exo"><span>Pompes classiques, à 1-2 reps de l'échec</span><span class="prog-exo-sets">2×max</span></div>
+    <div class="prog-exo"><span>Option : fentes bulgares (si hanche ok, buste droit)</span><span class="prog-exo-sets">2-3×10 / jambe</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Course — objectif 3 km en 13'00 (4'20/km)</div>
+    <div class="prog-block">
+      <div class="prog-block-title">FRACTIONNÉ — en alternance une semaine sur deux</div>
+      <div class="prog-exo"><span>Semaine 1 : 9 × 400 m à 14 km/h (1'43), récup trottinée à 6-7 km/h</span><span class="prog-exo-sets">récup 75 s, puis 60 s</span></div>
+      <div class="prog-exo"><span>Semaine 2 : 4 × 800 m à 14 km/h (3'26), récup trottinée</span><span class="prog-exo-sets">récup 2 min</span></div>
+      <div class="prog-exo"><span>Tapis : inclinaison 1 %, lancer la vitesse 5 s avant</span><span class="prog-exo-sets">échauffement 10 min</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">ENDURANCE</div>
+      <div class="prog-exo"><span>Footing facile (tu peux parler)</span><span class="prog-exo-sets">1× / sem — 20-25 min @ 9-10 km/h</span></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-block-title">TEST</div>
+      <div class="prog-exo"><span>3 km chronométré (référence 15/10 : 13'32)</span><span class="prog-exo-sets">toutes les 6 semaines — prochain début décembre</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Mobilité — quotidienne (10 min)</div>
+    <div class="prog-exo"><span>Rotation hanche</span><span class="prog-exo-sets">10× chaque côté</span></div>
+    <div class="prog-exo"><span>Chat-vache</span><span class="prog-exo-sets">10 rép lentes</span></div>
+    <div class="prog-exo"><span>Écartés épaules bras tendus</span><span class="prog-exo-sets">15 rép</span></div>
+    <div class="prog-exo"><span>Ouverture thoracique</span><span class="prog-exo-sets">10× chaque côté</span></div>
+    <div class="prog-exo"><span>Flexion latérale cou</span><span class="prog-exo-sets">5× 30s</span></div>
+    <div class="prog-exo"><span>Fente basse (fléchisseur de hanche, bassin vers l'avant)</span><span class="prog-exo-sets">30s chaque côté</span></div>
+    <div class="prog-exo"><span>Genoux contre la poitrine (lombaires)</span><span class="prog-exo-sets">30s</span></div>
+    <div class="prog-exo"><span>Pigeon et torsion lombaire retirés tant que la hanche gauche est sensible</span><span class="prog-exo-sets"></span></div>
+  </div>
   <div class="card" style="border-left:3px solid var(--accent)">
     <div class="card-title">Archive v2 — 18/11/2026</div>
     <div class="exo-note-block">Séances A et B d'origine (4 exos × 4 séries), exos ajoutés alternés en 1 / 2. Remplacée par la v3 le 18/11.</div>
