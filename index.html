@@ -723,13 +723,13 @@ const PENDING_IMPORT = {
 // ── PLANNING SEMAINE ──────────────────────────────────────────────────────────
 // jambes : routine maison du soir ce jour-là ('sans pompes' si séance B le lendemain, sinon 'complète')
 const WEEK_PLAN = [
-  { day: 'Lun', badge: 'a',      label: 'Séance A1',  jambes: 'sans pompes', note: 'force · après le boulot · jambes le soir sans pompes (B2 demain)' },
-  { day: 'Mar', badge: 'b',      label: 'Séance B2',  note: 'volume' },
-  { day: 'Mer', badge: 'boxe',   label: 'Boxe',       note: 'avec Mehdi, à confirmer · sac uniquement tant qu\'il y a les fils · sinon repos' },
-  { day: 'Jeu', badge: 'a',      label: 'Séance A2',  note: 'volume · repos taf · rien pour les jambes (fractionné demain)' },
-  { day: 'Ven', badge: 'repos',  label: 'Repos',      note: 'imprévu · fractionné décalé à dimanche' },
-  { day: 'Sam', badge: 'b',      label: 'Séance B1',  jambes: 'complète', note: 'force · après le boulot · pas de bulgares (fractionné demain) · pont fessier, abduction + pompes le soir' },
-  { day: 'Dim', badge: 'cardio', label: 'Fractionné', note: 'tapis · 9×400 à 14 km/h, récup 75 s trottinée · décalé de vendredi' },
+  { day: 'Lun', badge: 'repos',  label: 'Repos',      note: 'boulot 8-12 puis nuit 22-4' },
+  { day: 'Mar', badge: 'a',      label: 'Séance A1',  jambes: 'sans pompes', note: 'force · vers 15-17h, nuit 22-4 · lest 10 kg (coude) · jambes maison avant de partir' },
+  { day: 'Mer', badge: 'b',      label: 'Séance B2',  note: 'volume · vers 15-17h, nuit 22-4' },
+  { day: 'Jeu', badge: 'cardio', label: 'Fractionné', note: 'tapis · 4×800 à 14 km/h, récup 2 min trottinée · vers 16-17h, nuit 22-4' },
+  { day: 'Ven', badge: 'a',      label: 'Séance A2',  note: 'volume · repos taf · + presse à cuisses 3×8-12 (bloc jambes)' },
+  { day: 'Sam', badge: 'b',      label: 'Séance B1',  jambes: 'complète', note: 'force · repos taf · jambes maison le soir avec pompes' },
+  { day: 'Dim', badge: 'repos',  label: 'Repos',      note: 'repas de famille' },
 ];
 
 function fmtDate(iso) { const [y,m,d]=iso.split('-'); return d+'/'+m+'/'+y; }
