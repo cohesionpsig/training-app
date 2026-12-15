@@ -100,6 +100,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prog-exo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:0.8rem;padding:5px 0;border-bottom:1px solid var(--border);color:var(--fg2);}
 .prog-exo:last-child{border-bottom:none;}
 .prog-exo-sets{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--fg3);text-align:right;max-width:48%;}
+.prog-exo.has-hist{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.prog-exo.has-hist:hover,.prog-exo.has-hist:active{background:var(--bg3);}
+.prog-exo.has-hist>span:first-child::after{content:"historique";display:inline-block;margin-left:6px;font-size:0.6rem;font-weight:600;color:var(--accent);border:1px solid currentColor;border-radius:8px;padding:0 5px;line-height:1.5;vertical-align:1px;white-space:nowrap;}
+.hist-ana{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.hist-best{font-size:0.75rem;color:var(--fg2);margin:8px 0 4px;}
+.hist-best strong{color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:0.74rem;}
+.hist-row{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--border);}
+.hist-date{flex-shrink:0;width:52px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--fg2);line-height:1.5;}
+.hist-date small{display:block;font-size:0.62rem;color:var(--fg3);}
+.hist-sets{flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--fg);line-height:1.5;}
+.hist-sets .hist-lbl{display:block;font-family:Inter,sans-serif;font-size:0.65rem;color:var(--fg3);}
+.hist-sets .hist-line+.hist-line{margin-top:4px;}
+.hist-tot{color:var(--fg3);}
+.hist-line.best{color:var(--green);}
 .progress-wrap{background:var(--bg3);border-radius:4px;height:6px;overflow:hidden;margin-top:8px;}
 .progress-bar{height:100%;border-radius:4px;background:var(--accent);}
 .theme-btn{background:var(--bg3);border:1px solid var(--border);color:var(--fg2);border-radius:6px;padding:5px 9px;cursor:pointer;font-size:0.8rem;font-family:inherit;}
@@ -694,6 +708,17 @@ textarea{resize:vertical;min-height:72px;}
   </div>
 </div>
 
+<div class="modal-overlay" id="histOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <div class="modal-title">
+      <span id="histTitle"></span>
+      <button class="modal-close" id="histClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-sub" id="histSub"></div>
+    <div id="histBody"></div>
+  </div>
+</div>
+
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDd10C_mSZ38fFNoI5At1rNrg3yg7LJ6jw",
@@ -805,7 +830,8 @@ function perfTrend(s,i){
 // États : record / progrès (vert) · stable (bleu) · stagne (ambre : aucun progrès depuis ≥ 4 séances et ≥ 14 j)
 //         baisse (rouge) · entretien (tendons, gris) · début (< 3 séances)
 const ANA_MAINT=['Curl excentrique','Isométrique coude 90°','Pronation/supination'];
-const ANA_NOTE={'Tirage horizontal':'Machine au max (100 lb) : la progression passe par la pause et le tempo, que ce calcul ne voit pas.'};
+const ANA_NOTE={'Tirage horizontal':'Machine au max (100 lb) : la progression passe par la pause et le tempo, que ce calcul ne voit pas.',
+  'Tractions lestées':'Lest volontairement redescendu de 12,5 à 10 kg depuis le 30/11 pour ménager le coude gauche.'};
 const ANA_LABEL={up:'progrès',rec:'record',stable:'stable',stag:'stagne',down:'baisse',maint:'entretien',na:'début'};
 function e1rm(w,r){return w*(1+Math.min(r,30)/30);}
 function anaPoint(p){
@@ -904,6 +930,110 @@ function renderAnalysis(){
   if(btn)btn.addEventListener('click',()=>{el.querySelectorAll('.ana-extra').forEach(r=>r.style.display='');btn.remove();});
 }
 
+// ── HISTORIQUE PAR EXO (onglets Programme / Archives) ───────────────────────
+// Clic sur un exo → toutes les séances où il a été fait (champ perf), de la plus récente à la plus ancienne.
+// re : début du texte de l'exo dans le programme (préfixes « A1 : », « Option : »… retirés)
+// n  : noms d'exos dans perf (le 1er est l'exo principal) · lab : sous-titre d'un nom secondaire
+// lb : exo à la poulie → charges stockées en kg réaffichées en lb · pairs : superset (2 exos qui alternent)
+// sec : durée en secondes (isométrique) au lieu de reps
+const HIST_RULES=[
+  {re:/^tractions lestées/,t:'Tractions lestées',n:['Tractions lestées','Tractions (max après lest)']},
+  {re:/^tractions/,t:'Tractions poids du corps',n:['Tractions']},
+  {re:/^pull-over/,t:'Pull-over poulie haute',n:['Pull-over poulie haute'],lb:1},
+  {re:/^tirage horizontal/,t:'Tirage horizontal',n:['Tirage horizontal'],lb:1},
+  {re:/^row haltère/,t:'Row haltère unilatéral',n:['Row unilatéral','Row unilatéral pause 2 s']},
+  {re:/^curl corde/,t:'Curl corde',n:['Curl corde'],lb:1},
+  {re:/^curl (haltères )?supination/,t:'Curl supination assis',n:['Curl supination']},
+  {re:/^curl (haltères )?incliné/,t:'Curl incliné 45°',n:['Curl incliné 45°']},
+  {re:/^curl excentrique/,t:'Curl excentrique',n:['Curl excentrique']},
+  {re:/^curl marteau/,t:'Curl marteau',n:['Curl marteau']},
+  {re:/^isométrique/,t:'Isométrique coude 90°',n:['Isométrique coude 90°'],sec:1},
+  {re:/^pronation/,t:'Pronation / supination',n:['Pronation/supination']},
+  {re:/^dc haltères plat/,t:'DC haltères plat',n:['DC haltères plat']},
+  {re:/^dc incliné/,t:'DC incliné haltères',n:['DC incliné haltères']},
+  {re:/^écartés poulie/,t:'Écartés poulie basse',n:['Écartés poulie basse'],lb:1},
+  {re:/^squeeze press/,t:'Squeeze press',n:['Squeeze press incliné','Squeeze press']},
+  {re:/^pompes tempo.*surélevés/,t:'Pompes pieds surélevés',n:['Pompes pieds surélevés','Pompes tempo']},
+  {re:/^pompes tempo/,t:'Pompes tempo',n:['Pompes tempo','Pompes pieds surélevés']},
+  {re:/^(superset|élévations latérales|oiseau)/,t:'Superset épaules',n:['Supersets épaules (latérales + oiseau)'],lb:1,pairs:1},
+  {re:/^dips/,t:'Dips',n:['Dips']},
+  {re:/^extension triceps corde/,t:'Extension triceps corde',n:['Extension triceps corde'],lb:1},
+  {re:/^extension nuque/,t:'Extension nuque',n:['Extension nuque corde'],lb:1},
+  {re:/^pushdown/,t:'Pushdown barre droite',n:['Pushdown barre droite'],lb:1},
+  {re:/^presse à cuisses/,t:'Presse à cuisses',n:['Presse à cuisses']},
+  {re:/^fentes bulgares/,t:'Fentes bulgares',n:['Fentes bulgares']},
+];
+const HIST_LAB={'Tractions (max après lest)':'au poids du corps, après le lest','Row unilatéral pause 2 s':'pause 2 s en haut',
+  'Squeeze press':'version banc plat (v3)','Pompes tempo':'pompes tempo au sol','Pompes pieds surélevés':'pieds surélevés'};
+function histKey(txt){return txt.trim().toLowerCase().replace(/^(a[12]|b[12]|option|séance 1 sur 2|semaine [12])\s*:\s*/,'');}
+function histRuleFor(txt){const k=histKey(txt);return HIST_RULES.findIndex(r=>r.re.test(k));}
+function histEntries(rule){
+  return ALL_SESSIONS.filter(s=>Array.isArray(s.perf)).map(s=>({s,ps:s.perf.filter(p=>p&&rule.n.includes(p.n)&&Array.isArray(p.s)&&p.s.length)}))
+    .filter(e=>e.ps.length).sort((a,b)=>b.s.date.localeCompare(a.s.date));
+}
+function histW(w,rule){
+  if(!w)return 'PDC';
+  if(rule.lb){const lb=w/0.45359237,r5=Math.round(lb/5)*5;if(Math.abs(lb-r5)<=0.6)return r5+' lb';}
+  return fmtKg(w)+' kg';
+}
+function histSets(p,rule){
+  const u=rule.sec?' s':'', S=p.s;
+  if(rule.pairs&&S.length%2===0){
+    const g=[];for(let i=0;i<S.length;i+=2){const k=histW(S[i].w,rule)+' ×'+S[i].r+' + '+histW(S[i+1].w,rule)+' ×'+S[i+1].r;
+      if(g.length&&g[g.length-1].k===k)g[g.length-1].c++;else g.push({k,c:1});}
+    return g.map(x=>x.c+' × ('+x.k+')').join('<br>');
+  }
+  const g=[];S.forEach(x=>{if(g.length&&g[g.length-1].w===x.w)g[g.length-1].r.push(x.r);else g.push({w:x.w,r:[x.r]});});
+  const out=g.map(x=>histW(x.w,rule)+' : '+x.r.map(r=>r+u).join(' · ')).join('<br>');
+  const bw=S.every(x=>!x.w);
+  return out+(bw&&S.length>1?' <span class="hist-tot">= '+S.reduce((a,x)=>a+x.r,0)+'</span>':'');
+}
+function histShortDate(iso){const [y,m,d]=iso.split('-');return d+'/'+m+(y!==isoToday().slice(0,4)?'/'+y.slice(2):'');}
+function markProgHist(){
+  document.querySelectorAll('#tab-programme .prog-exo, #tab-archives .prog-exo').forEach(el=>{
+    const sp=el.querySelector('span'); if(!sp)return;
+    const i=histRuleFor(sp.textContent);
+    const ok=i>=0&&histEntries(HIST_RULES[i]).length>0;
+    el.classList.toggle('has-hist',ok);
+    if(ok){el.dataset.hist=i;el.setAttribute('role','button');el.tabIndex=0;}
+    else{delete el.dataset.hist;el.removeAttribute('role');el.removeAttribute('tabindex');}
+  });
+}
+const histOverlay=document.getElementById('histOverlay');
+function openHist(i){
+  const rule=HIST_RULES[i], E=histEntries(rule); if(!E.length)return;
+  document.getElementById('histTitle').textContent=rule.t;
+  document.getElementById('histSub').textContent=E.length+' séance'+(E.length>1?'s':'')+' · depuis le '+fmtDate(E[E.length-1].s.date);
+  // tendance + meilleure perf sur l'exo principal (le plus récent)
+  const main=E[0].ps[0].n, a=exoAnalysis(main), cls=a.status==='rec'?'up':a.status;
+  let html=a.n?'<div class="hist-ana"><span class="ana-chip ana-'+cls+'" style="cursor:default">'+ANA_LABEL[a.status]+'</span><span class="ana-'+cls+'">'+sparkSvg(a.pts)+'</span></div><div class="ana-msg">'+a.msg+'</div>':'';
+  let best=null;
+  E.forEach(e=>e.ps.filter(p=>p.n===main).forEach(p=>{
+    let m=perfMode(p); if(!m||rule.pairs)return; if(rule.sec)m='reps';
+    const v=m==='load'?Math.max(...p.s.map(x=>e1rm(x.w,x.r))):p.s.reduce((t,x)=>t+x.r,0);
+    if(!best||v>best.v+1e-9)best={v,m,p,date:e.s.date};
+  }));
+  if(best){
+    const txt=best.m==='load'?(()=>{const x=best.p.s.reduce((b,y)=>e1rm(y.w,y.r)>e1rm(b.w,b.r)?y:b);return histW(x.w,rule)+' × '+x.r+(rule.sec?' s':'');})()
+      :best.v+(rule.sec?' s':' reps')+' au total';
+    html+='<div class="hist-best">'+(best.m==='load'?'Meilleure série':'Meilleure séance')+' : <strong>'+txt+'</strong> le '+fmtDate(best.date)+'</div>';
+  }
+  html+=E.map(e=>{
+    const isBest=best&&e.s.date===best.date;
+    const lines=e.ps.map(p=>'<div class="hist-line'+(isBest&&p.n===main?' best':'')+'">'+(p.n!==main&&(HIST_LAB[p.n]||p.n)?'<span class="hist-lbl">'+(HIST_LAB[p.n]||p.n)+'</span>':'')+histSets(p,rule)+'</div>').join('');
+    return '<div class="hist-row"><div class="hist-date">'+histShortDate(e.s.date)+'<small>'+(e.s.v||e.s.type)+'</small></div><div class="hist-sets">'+lines+'</div></div>';
+  }).join('');
+  document.getElementById('histBody').innerHTML=html;
+  histOverlay.querySelector('.modal').scrollTop=0;
+  histOverlay.classList.add('open');
+}
+function closeHist(){histOverlay.classList.remove('open');}
+document.getElementById('histClose').addEventListener('click',closeHist);
+histOverlay.addEventListener('click',e=>{if(e.target===histOverlay)closeHist();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&histOverlay.classList.contains('open'))closeHist();});
+document.addEventListener('click',e=>{const el=e.target.closest('.prog-exo.has-hist');if(el)openHist(+el.dataset.hist);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('has-hist')){e.preventDefault();openHist(+e.target.dataset.hist);}});
+
 function mkSessionCard(s, deletable) {
   const div=document.createElement('div');
   div.className='session-card type-'+s.type;
@@ -961,6 +1091,7 @@ function renderSessions(sessions) {
   else{[...sessions].sort((a,b)=>b.date.localeCompare(a.date)).forEach(s=>histEl.appendChild(mkSessionCard(s,true)));}
 
   renderAnalysis();
+  markProgHist();
 
   const grid=document.getElementById('week-grid');
   grid.innerHTML='';
