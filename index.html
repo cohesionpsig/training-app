@@ -751,13 +751,13 @@ const PENDING_IMPORT = {
 // ── PLANNING SEMAINE ──────────────────────────────────────────────────────────
 // jambes : routine maison du soir ce jour-là ('sans pompes' si séance B le lendemain, sinon 'complète')
 const WEEK_PLAN = [
-  { day: 'Lun', badge: 'a',      label: 'Séance A1',  jambes: 'complète', note: 'force · le midi · lest 10 kg (12,5 si coude gauche calme) · jambes maison le soir' },
-  { day: 'Mar', badge: 'b',      label: 'Séance B2',  note: 'volume · faite à 18h · collation 1-2 h avant les séances du soir' },
-  { day: 'Mer', badge: 'repos',  label: 'Repos',      note: 'QLS' },
-  { day: 'Jeu', badge: 'a',      label: 'Séance A2',  note: 'volume · repos taf · + fentes bulgares 2×10 / jambe @ 8 kg (bloc jambes), stop si l\'orteil se réveille' },
-  { day: 'Ven', badge: 'b',      label: 'Séance B1',  note: 'force · repos taf · collation 1-2 h avant · dips : record 68 à battre' },
-  { day: 'Sam', badge: 'repos',  label: 'Repos',      note: 'service' },
-  { day: 'Dim', badge: 'repos',  label: 'Repos',      note: 'fractionné annulé : orteil encore très douloureux, radio mardi · pas de course avant le résultat' },
+  { day: 'Lun', badge: 'repos',  label: 'Repos',      note: 'fatigue · pas de fractionné ni de boxe cette semaine (orteil)' },
+  { day: 'Mar', badge: 'a',      label: 'Séance A1',  note: 'force · après le service du matin, avant la nuit · radio de l\'orteil' },
+  { day: 'Mer', badge: 'b',      label: 'Séance B2',  note: 'volume · après le plombier (14h30), avant la nuit · collation avant' },
+  { day: 'Jeu', badge: 'a',      label: 'Séance A2',  note: 'volume · avant la nuit de Noël · presse seulement si la radio est OK et sans douleur' },
+  { day: 'Ven', badge: 'b',      label: 'Séance B1',  note: 'force · QLS, descente de nuit · le soir' },
+  { day: 'Sam', badge: 'repos',  label: 'Repos',      note: 'Disney · chaussures confortables, orteil strappé à son voisin' },
+  { day: 'Dim', badge: 'repos',  label: 'Repos',      note: 'Disney' },
 ];
 
 function fmtDate(iso) { const [y,m,d]=iso.split('-'); return d+'/'+m+'/'+y; }
