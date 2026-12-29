@@ -751,13 +751,13 @@ const PENDING_IMPORT = {
 // ── PLANNING SEMAINE ──────────────────────────────────────────────────────────
 // jambes : routine maison du soir ce jour-là ('sans pompes' si séance B le lendemain, sinon 'complète')
 const WEEK_PLAN = [
-  { day: 'Lun', badge: 'a',      label: 'Séance A1',  note: 'force · 21h (salle plus calme), repas à 18h30' },
-  { day: 'Mar', badge: 'b',      label: 'Séance B2',  note: 'volume · 11h, avant la radio du pied (14h25) · collation vers 9h30-10h' },
-  { day: 'Mer', badge: 'repos',  label: 'Repos',      note: 'nuit · plombier 14h30' },
-  { day: 'Jeu', badge: 'a',      label: 'Séance A2',  note: 'volume · avant la nuit · test du tirage vertical à un bras à la place du pull-over · sans jambes (orteil)' },
-  { day: 'Ven', badge: 'b',      label: 'Séance B1',  note: 'force · à confirmer · QLS, le soir' },
-  { day: 'Sam', badge: 'repos',  label: 'Repos',      note: 'Disney · chaussures confortables, orteil strappé à son voisin' },
-  { day: 'Dim', badge: 'repos',  label: 'Repos',      note: 'Disney' },
+  { day: 'Lun', badge: 'repos',  label: 'Repos',      note: 'pas là de la journée' },
+  { day: 'Mar', badge: 'a',      label: 'Séance A1',  jambes: 'sans pompes', note: 'force · perm · tirage à un bras à la place du pull-over, sans excentrique (coude)' },
+  { day: 'Mer', badge: 'b',      label: 'Séance B2',  note: 'volume · perm · squeeze press à la place des pompes, pushdown à la place des dips (épaule)' },
+  { day: 'Jeu', badge: 'cardio', label: 'Vélo',       note: 'à la place du fractionné (orteil) · 8×1 min forte / 1 min facile, 31 min · dans la journée, avant le réveillon' },
+  { day: 'Ven', badge: 'repos',  label: 'Repos',      note: 'jour de l\'an' },
+  { day: 'Sam', badge: 'a',      label: 'Séance A2',  note: 'volume · perm · + presse à cuisses 3×8-12, talons, si l\'orteil ne fait pas mal' },
+  { day: 'Dim', badge: 'b',      label: 'Séance B1',  note: 'force · dernier jour de perm · DC plat 5×10 à 34 kg' },
 ];
 
 function fmtDate(iso) { const [y,m,d]=iso.split('-'); return d+'/'+m+'/'+y; }
